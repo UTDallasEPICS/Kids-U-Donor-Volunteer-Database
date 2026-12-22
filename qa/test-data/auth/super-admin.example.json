@@ -1,0 +1,6 @@
+{
+  "email": "qa-superadmin@kids-u.org",
+  "passwordEnv": "QA_SUPER_ADMIN_PASSWORD",
+  "role": "SUPER_ADMIN",
+  "notes": "Bootstrap per README; promote other QA users from /super-admin/promote"
+}
