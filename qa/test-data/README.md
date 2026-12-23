@@ -1,6 +1,6 @@
 # Stage test personas
 
-Passwords live in team vault / GitHub secrets later for E2E — never commit passwords.
+Passwords live in team vault — never commit them. On **local**, use `.env` + `pnpm seed`. On **stage**, the migration Lambda sets the same users when `SEED_MIGRATION=true` and Lambda env has `SEED_ENV=stage` plus the three `SEED_*_PASSWORD` vars — see `qa/README.md` (Stage migration lambda). Emails must match the JSON files below.
 
 | File | Role |
 | --- | --- |

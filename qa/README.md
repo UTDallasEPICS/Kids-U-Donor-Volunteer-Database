@@ -38,6 +38,43 @@ Create on stage (verified email; **2FA off** for most cases except T40):
 
 Copy `*.example.json` for extra users (e.g. unverified signup, 2FA-on).
 
+Passwords for manual login on stage must match whatever was last written by seed (see [Stage migration lambda](#stage-migration-lambda-qa-seed)).
+
+## Stage migration lambda (QA seed)
+
+Stage DB seed runs in the **NPTS migration Lambda**, not in the Next.js container. This repo triggers it from `.github/workflows/deploy.yml` on push to `stage` (and `main` for prod) when migrations run.
+
+### GitHub (repo settings)
+
+| Name | Value | Purpose |
+| --- | --- | --- |
+| `SEED_MIGRATION` | `true` | Lambda payload includes `"seed": true` so `prisma db seed` runs after migrate. If `false` or unset, QA users are never (re)created. |
+
+### Lambda environment variables
+
+Configure on the **stage** migration function: `npts-migration-<REPOSITORY>-stage` (see `vars.REPOSITORY` in GitHub). These are read at **seed runtime** inside the Lambda sandbox that unpacks `prisma/` from the migration zip. Do not commit secret values.
+
+| Variable | Stage value | Required when seeding QA users |
+| --- | --- | --- |
+| `SEED_ENV` | `stage` | Yes. QA personas seed only when `SEED_ENV` is `local` or `stage`. Any other value (including `prod`) skips `seedQaUsers`. |
+| `SEED_VOLUNTEER_PASSWORD` | strong password | Yes on stage if `SEED_MIGRATION=true`. Login email: `qa-volunteer@kids-u.org`. |
+| `SEED_ADMIN_PASSWORD` | strong password | Yes on stage if `SEED_MIGRATION=true`. Login email: `qa-admin@kids-u.org`. |
+| `SEED_SUPER_ADMIN_PASSWORD` | strong password | Yes on stage if `SEED_MIGRATION=true`. Login email: `qa-superadmin@kids-u.org`. |
+
+Password rules (same as signup): 8+ characters, uppercase, lowercase, number, special character. Store values in your secrets manager / Lambda env encryption; share with the team vault used for manual QA.
+
+`DATABASE_URL` (and any other vars Prisma already needs to migrate) must remain set on the Lambda as today—this doc does not replace NPTS migration setup.
+
+### Prod migration Lambda
+
+Set `SEED_ENV=prod` on `npts-migration-<REPOSITORY>-prod` (recommended). Even with `SEED_MIGRATION=true`, `prisma/seed/add_qa_users.ts` **does not** create QA accounts on prod. Mock seed data in other seed modules may still run if seed is enabled—coordinate with ops before turning `SEED_MIGRATION` on for prod.
+
+### Behavior on re-deploy
+
+Each successful seed **upserts** the three QA users by email and **replaces** `User.password` with a new bcrypt hash from the current `SEED_*` values. Changing a secret and redeploying (with seed) rotates QA passwords on stage.
+
+Implementation: `prisma/seed/add_qa_users.ts`, emails in `prisma/seed/qa_personas.ts` (kept aligned with `test-data/auth/*.json`).
+
 ## How to run a case
 
 1. Open `manual-tests/Tn-*.md`.

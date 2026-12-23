@@ -4,6 +4,7 @@ import { seedMockVolunteerData } from "./seed/add_mock_data";
 import { seedVolunteerApplications } from "./seed/add_application";
 import { seedBackgroundChecks } from "./seed/add_bgc_mock_data";
 import { seedAttendanceLogs } from "./seed/add_logs";
+import { seedQaUsers } from "./seed/add_qa_users";
 
 const prisma = new PrismaClient();
 
@@ -11,6 +12,7 @@ async function main() {
   console.log("Starting database seed flow...\n");
 
   await seedMockLocations(prisma);
+  await seedQaUsers(prisma);
   await seedMockVolunteerData(prisma);
   await seedVolunteerApplications(prisma);
   await seedBackgroundChecks(prisma);
