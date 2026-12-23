@@ -6,12 +6,7 @@ import {
   QA_VOLUNTEER_EMAIL,
   SEED_ENV_PASSWORD_KEYS,
 } from "./qa_personas";
-
-const ALLOWED_SEED_ENVS = new Set(["local", "stage"]);
-
-function getSeedEnv(): string {
-  return (process.env.SEED_ENV ?? "local").trim().toLowerCase();
-}
+import { getSeedEnv, isDemoSeedAllowed } from "./seed_env";
 
 function requireSeedPassword(envKey: string): string {
   const value = process.env[envKey];
@@ -141,7 +136,7 @@ async function ensureSuperAdminProfile(prisma: PrismaClient, personId: string) {
 export async function seedQaUsers(prisma: PrismaClient) {
   const seedEnv = getSeedEnv();
 
-  if (!ALLOWED_SEED_ENVS.has(seedEnv)) {
+  if (!isDemoSeedAllowed()) {
     console.log(`Skipping QA user seed (SEED_ENV=${seedEnv}; only local and stage).\n`);
     return;
   }

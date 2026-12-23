@@ -67,7 +67,11 @@ Password rules (same as signup): 8+ characters, uppercase, lowercase, number, sp
 
 ### Prod migration Lambda
 
-Set `SEED_ENV=prod` on `npts-migration-<REPOSITORY>-prod` (recommended). Even with `SEED_MIGRATION=true`, `prisma/seed/add_qa_users.ts` **does not** create QA accounts on prod. Mock seed data in other seed modules may still run if seed is enabled—coordinate with ops before turning `SEED_MIGRATION` on for prod.
+Set `SEED_ENV=prod` on `npts-migration-<REPOSITORY>-prod` (recommended). With `SEED_MIGRATION=true`, `prisma db seed` on prod is a **no-op** for both QA users and demo fixtures (John Doe, mock applications/SSNs, etc.)—only `SEED_ENV=local` or `stage` runs those modules.
+
+### Demo fixture seed (stage only)
+
+When `SEED_ENV=stage`, seed also loads **legacy demo data** from `prisma/seed/add_mock_*.ts`: fictional locations, `john.doe@example.com`, dated events, volunteer applications with **fake SSNs**, pending background checks, attendance. Mostly idempotent (skips duplicates). Fine for **internal** stage QA; do not rely on stage as a clean copy of prod. Manual tests should prefer `qa-*@kids-u.org` personas over `@example.com` rows.
 
 ### Behavior on re-deploy
 
