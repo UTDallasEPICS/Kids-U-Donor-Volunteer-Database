@@ -53,4 +53,20 @@ Copy `*.example.json` for extra users (e.g. unverified signup, 2FA-on).
 
 ## Future E2E (Nuxt)
 
-Do not automate until manual cases stabilize. When automating: one spec per Test ID, seed data mirrors `test-data/auth`, run regression post-deploy on stage.
+Do not automate until manual cases stabilize. When automating:
+
+- One spec per Test ID (`Tn-*.md` → `tn-*.spec.ts`).
+- Seed data and personas mirror `test-data/auth`.
+- Run regression on **stage** after deploy.
+
+### Viewports (automated only)
+
+**Manual** runs use a single comfortable desktop width on stage. Do not duplicate every case at multiple breakpoints by hand.
+
+**E2E** owns responsive checks:
+
+1. Every case marked **Release** = Yes in `manual-tests/INDEX.md` must pass at a default desktop viewport (e.g. 1280×720).
+2. Every case marked **Viewport-critical** = Yes must also pass at defined breakpoints (recommend **390×844** mobile and **768×1024** tablet) using the same steps and expectations as the manual case.
+3. Cases with **Viewport-critical** = No need only the desktop viewport in CI unless you add an optional wider matrix later.
+
+Responsive failures in E2E block merge / release the same as functional failures. Updating a flow: change the manual case first, then the spec; flip **Viewport-critical** in `INDEX.md` if mobile is required for that journey.
