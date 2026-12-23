@@ -84,7 +84,7 @@ Implementation: `prisma/seed/add_qa_users.ts`, emails in `prisma/seed/qa_persona
 1. Open `manual-tests/Tn-*.md`.
 2. Start from preconditions (usually `/` on stage).
 3. Execute steps; record pass/fail and notes in your tracker.
-4. Before a prod deploy, all cases marked **Release** in `INDEX.md` must pass on stage.
+4. Before a prod deploy, all required Playwright tests must pass. Required Playwright coverage will live under `qa/automated-tests/production` later.
 
 ## Adding cases
 
@@ -106,7 +106,7 @@ Do not automate until manual cases stabilize. When automating:
 
 **E2E** owns responsive checks:
 
-1. Every case marked **Release** = Yes in `manual-tests/INDEX.md` must pass at a default desktop viewport (e.g. 1280×720).
+1. Every automated spec in `automated-tests/production` must pass at a default desktop viewport (e.g. 1280×720).
 2. Every case marked **Viewport-critical** = Yes must also pass at defined breakpoints (recommend **390×844** mobile and **768×1024** tablet) using the same steps and expectations as the manual case.
 3. Cases with **Viewport-critical** = No need only the desktop viewport in CI unless you add an optional wider matrix later.
 
