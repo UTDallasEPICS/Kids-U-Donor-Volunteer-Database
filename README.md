@@ -5,6 +5,7 @@
 
 - [Overview](#overview)
 - [Functional Requirements](docs/functionalRequirements.md)
+- [Manual QA (pre-Nuxt E2E baseline)](qa/README.md)
 - [Setting Up Project](docs/setUPProjectV2.md)
 - [Techstack](docs/techstack.md)
 - [Third Party Integrations](#third-party-integration)

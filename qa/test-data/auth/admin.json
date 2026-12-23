@@ -1,0 +1,5 @@
+{
+  "email": "qa-admin@kids-u.org",
+  "passwordEnv": "QA_ADMIN_PASSWORD",
+  "role": "ADMIN"
+}
