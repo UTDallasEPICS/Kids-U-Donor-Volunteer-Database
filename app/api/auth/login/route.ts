@@ -1,12 +1,11 @@
 // app/api/auth/login/route.ts
+import prisma from "@/app/utils/db";
 import { NextRequest, NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { cookies } from 'next/headers'; 
 import { send2FACode, generate2FACode } from '../../../utils/email'; 
 
-const prisma = new PrismaClient();
 const TOKEN_EXPIRY = '7d';
 const TOKEN_MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

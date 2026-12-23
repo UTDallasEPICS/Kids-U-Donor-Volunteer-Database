@@ -1,4 +1,6 @@
-import { PrismaClient } from "@prisma/client";
+import 'dotenv/config'
+import { PrismaClient } from './generated/client'
+import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
 import { seedMockLocations } from "./seed/add_mock_locations";
 import { seedMockVolunteerData } from "./seed/add_mock_data";
 import { seedVolunteerApplications } from "./seed/add_application";
@@ -7,7 +9,11 @@ import { seedAttendanceLogs } from "./seed/add_logs";
 import { seedQaUsers } from "./seed/add_qa_users";
 import { getSeedEnv, isDemoSeedAllowed } from "./seed/seed_env";
 
-const prisma = new PrismaClient();
+const adapter = new PrismaBetterSqlite3({
+  url: `${process.env.DATABASE_URL}`,
+})
+
+const prisma = new PrismaClient({ adapter })
 
 async function main() {
   const seedEnv = getSeedEnv();

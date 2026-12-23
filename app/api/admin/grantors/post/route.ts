@@ -1,5 +1,4 @@
 import prisma, { prismaSoftDelete } from "@/app/utils/db";
-import { PrismaClient } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

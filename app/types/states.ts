@@ -1,4 +1,4 @@
-import { Address, Donation, Donor } from "@prisma/client";
+import { Address, Donation, Donor } from "@/prisma/generated/client";
 
 export type DonorState = {
   type: string;

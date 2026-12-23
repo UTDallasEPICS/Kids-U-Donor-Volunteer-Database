@@ -1,8 +1,6 @@
-import { PrismaClient } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
-const prisma = new PrismaClient();
-
 // Create
+import prisma from "@/app/utils/db";
 export async function POST(req: NextRequest) {
   try {
     const body = req.json();

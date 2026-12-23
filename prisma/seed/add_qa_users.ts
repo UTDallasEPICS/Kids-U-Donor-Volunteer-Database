@@ -1,4 +1,4 @@
-import { PrismaClient, Role } from "@prisma/client";
+import { PrismaClient, Role } from "../generated/client";
 import bcrypt from "bcryptjs";
 import {
   QA_ADMIN_EMAIL,

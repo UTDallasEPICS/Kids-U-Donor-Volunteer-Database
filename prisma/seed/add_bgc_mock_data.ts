@@ -1,4 +1,4 @@
-import { BackgroundCheckStatus, Prisma, PrismaClient } from "@prisma/client";
+import { BackgroundCheckStatus, Prisma, PrismaClient } from "../generated/client";
 
 export async function seedBackgroundChecks(prisma: PrismaClient) {
   console.log("Adding mock VolunteerBackgroundCheck data...\n");

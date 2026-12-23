@@ -1,4 +1,4 @@
-import { PrismaClient, VolunteerAppStatus } from "@prisma/client";
+import { PrismaClient, VolunteerAppStatus } from "../generated/client";
 
 export async function seedVolunteerApplications(prisma: PrismaClient) {
   const existing = await prisma.volunteerApplication.findMany({

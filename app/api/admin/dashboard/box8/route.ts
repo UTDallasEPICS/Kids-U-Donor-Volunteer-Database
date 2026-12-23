@@ -1,9 +1,7 @@
 export const dynamic = 'force-dynamic';
 // app/api/admin/dashboard/box8/route.ts
+import prisma from "@/app/utils/db";
 import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
-const prisma = new PrismaClient();
-
 const FUNDRAISING_GOAL = 5000;
 
 export async function GET() {

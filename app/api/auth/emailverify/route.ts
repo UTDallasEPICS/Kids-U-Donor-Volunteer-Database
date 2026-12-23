@@ -1,9 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
-
 // Email verification endpoint
+import prisma from "@/app/utils/db";
 export async function POST(request: NextRequest) {
   try {
     const { token: rawToken } = await request.json();

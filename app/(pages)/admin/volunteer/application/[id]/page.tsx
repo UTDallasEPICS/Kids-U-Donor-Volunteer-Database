@@ -1,8 +1,5 @@
 // app/applications/[id]/page.tsx
-import { PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
-
+import prisma from "@/app/utils/db";
 export default async function ApplicationDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const application = await prisma.volunteerApplication.findUnique({

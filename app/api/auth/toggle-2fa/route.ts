@@ -1,11 +1,6 @@
 // app/api/auth/toggle-2fa/route.ts
+import prisma from "@/app/utils/db";
 import { NextRequest, NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
-
-
-const prisma = new PrismaClient();
-
-
 export async function POST(request: NextRequest) {
  try {
    const userPayload = request.headers.get('x-user-payload');

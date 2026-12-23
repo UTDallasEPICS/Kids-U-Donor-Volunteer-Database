@@ -1,8 +1,5 @@
 // app/api/orientations/post/route.ts
-import { PrismaClient } from "@prisma/client";
-
-const prisma = new PrismaClient();
-
+import prisma from "@/app/utils/db";
 export async function POST(req: Request) {
   const body = await req.json();
 
