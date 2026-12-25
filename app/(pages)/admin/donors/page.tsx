@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import type { Donor as PrismaDonor } from "@prisma/client";
+import type { Donor as PrismaDonor } from "@/prisma/generated/client";
 import { useRouter } from "next/navigation";
 import Loading from "@/app/loading";
 

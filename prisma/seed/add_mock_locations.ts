@@ -1,4 +1,4 @@
-import { Prisma, PrismaClient } from "@prisma/client";
+import { Prisma, PrismaClient } from "../generated/client";
 
 export async function seedMockLocations(prisma: PrismaClient) {
   console.log("Adding mock locations...\n");

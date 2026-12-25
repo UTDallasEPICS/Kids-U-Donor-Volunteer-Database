@@ -1,9 +1,8 @@
 // app/api/auth/reset-password/route.ts
+import prisma from "@/app/utils/db";
 import { NextRequest, NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 
-const prisma = new PrismaClient();
 const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d\s])\S{8,}$/;
 
 export async function POST(request: NextRequest) {

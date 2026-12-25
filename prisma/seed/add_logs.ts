@@ -1,5 +1,5 @@
 //This is to create mock data
-import { Prisma, PrismaClient } from "@prisma/client";
+import { Prisma, PrismaClient } from "../generated/client";
 
 export async function seedAttendanceLogs(prisma: PrismaClient) {
   const volunteers = await prisma.volunteer.findMany({

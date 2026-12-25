@@ -1,8 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
-
-const prisma = new PrismaClient();
-
+import prisma from "@/app/utils/db";
 export async function GET() {
   // const tasks = await prisma.task.findMany();
   // return NextResponse.json(tasks);

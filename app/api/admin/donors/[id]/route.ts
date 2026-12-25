@@ -1,4 +1,4 @@
-import { Address, Donor, Person, Prisma } from "@prisma/client";
+import { Address, Donor, Person, Prisma } from "@/prisma/generated/client";
 import prisma from "@/app/utils/db";
 import { NextRequest, NextResponse } from "next/server";
 

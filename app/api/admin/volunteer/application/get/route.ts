@@ -1,9 +1,6 @@
 // app/api/applications/route.ts (for App Router)
+import prisma from "@/app/utils/db";
 import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
-
-const prisma = new PrismaClient();
-
 export async function GET() {
   try {
     const applications = await prisma.volunteerApplication.findMany({

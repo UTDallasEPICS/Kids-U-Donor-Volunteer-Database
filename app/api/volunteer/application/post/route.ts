@@ -57,8 +57,6 @@ export async function POST(req: NextRequest) {
       softdelete: false,
     };
 
-    console.log("Processed data:", JSON.stringify(applicationData, null, 2));
-
     // Find the most recent existing application for this email and upsert it
     const existing = await prisma.volunteerApplication.findFirst({
       where: { email },

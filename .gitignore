@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+/prisma/generated
 /.pnp
 .pnp.js
 
@@ -25,8 +26,8 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
-.env*.local
-.env
+!.env.example
+.env*
 dev.db
 
 # vercel

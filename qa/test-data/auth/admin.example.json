@@ -1,0 +1,6 @@
+{
+  "email": "qa-admin@kids-u.org",
+  "passwordEnv": "QA_ADMIN_PASSWORD",
+  "role": "ADMIN",
+  "notes": "Create on stage; keep 2FA disabled for Playwright"
+}

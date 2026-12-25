@@ -1,0 +1,6 @@
+{
+  "email": "qa-volunteer@kids-u.org",
+  "passwordEnv": "QA_VOLUNTEER_PASSWORD",
+  "role": "VOLUNTEER",
+  "notes": "Create on stage; keep 2FA disabled for Playwright"
+}

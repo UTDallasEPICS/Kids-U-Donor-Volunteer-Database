@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { VolunteerAppStatus } from '@prisma/client';
+import { VolunteerAppStatus } from "@/prisma/generated/client";
 
 type ApplicationSummary = {
   id: string;

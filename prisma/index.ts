@@ -11,9 +11,9 @@ import {
   Donor as PDonor,
   Donation as PDonation,
   Volunteer as PVolunteer,
-} from "@prisma/client";
+} from "./generated/client";
 
-//import { Donor, Address, Donation } from "@prisma/client";
+//import { Donor, Address, Donation } from "./generated/client";
 
 export type Grant = PGrant & {
   representativeGrant: RepresentativeGrant[];
