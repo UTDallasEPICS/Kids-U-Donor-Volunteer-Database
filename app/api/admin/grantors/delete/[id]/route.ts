@@ -18,7 +18,5 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
     return new Response(JSON.stringify(updatedGrantor), { status: 200 });
   } catch (error) {
     return new Response(JSON.stringify({ error: "error" }), { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }

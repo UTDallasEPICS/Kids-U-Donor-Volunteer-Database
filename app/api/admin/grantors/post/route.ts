@@ -72,7 +72,5 @@ export async function POST(request: Request) {
     console.error("Error creating grantor:", errorMessage);
 
     return NextResponse.json({ message: "Error creating grantor", error: errorMessage }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }
