@@ -9,6 +9,7 @@
 ## Preconditions
 
 - Volunteer logged in (T1).
+- Browser is at `/volunteers` (role home).
 
 ## Test data
 
@@ -18,4 +19,5 @@
 
 | Step | Action | Expected result |
 | --- | --- | --- |
-| 1 | While logged in as volunteer, navigate to `/admin/donations`. | Redirect to `/volunteers` (role home). Donations page not shown. |
+| 1 | Loggin as a Volunteer and Dashboard should be visible. | Sidebar shows **Dashboard**, **Register For Event**, **Check-In / Out**, and **Apply**. No admin sidebar items are visible. |
+| 2 | While logged in as volunteer, navigate to `/admin/donations`. | Redirect to `/volunteers` (role home). Donations page not shown.

@@ -9,6 +9,9 @@
 ## Preconditions
 
 - Volunteer registered for at least one event (T13).
+- Volunteer logged in (T1).
+- At least one registered event exists on stage.
+
 
 ## Test data
 

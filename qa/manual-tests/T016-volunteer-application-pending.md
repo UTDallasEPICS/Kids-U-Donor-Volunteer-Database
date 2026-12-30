@@ -8,6 +8,7 @@
 
 ## Preconditions
 
+- Volunteer has submitted an application (T15).
 - Volunteer with `PENDING` application (after T15).
 
 ## Steps

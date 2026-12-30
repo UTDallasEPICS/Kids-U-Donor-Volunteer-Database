@@ -16,3 +16,4 @@
 | --- | --- | --- |
 | 1 | **Volunteers** → **View Registrations** | `/admin/events/overview`. Breadcrumb includes **View Registrations**. |
 | 2 | Table lists events/registrations. | Registered volunteers visible for seeded event. |
+| 3 | Click **View Registrations** for an event. | `/admin/events/registrations?eventId=…`. Table lists registered volunteers for that event. |

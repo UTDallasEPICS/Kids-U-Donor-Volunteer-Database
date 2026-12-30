@@ -10,6 +10,7 @@
 
 - Volunteer account from T1 exists, verified, 2FA off.
 - Stage may have zero or more events. Empty list is acceptable.
+- Browser is at `/volunteers/registration` and volunteer is logged in.
 
 ## Test data
 

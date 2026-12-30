@@ -11,6 +11,7 @@
 - Stage is deployed and reachable.
 - QA volunteer account exists, email is verified, 2FA is off, account is not deactivated.
 - Browser is at `/`.
+- Volunteer email and password correctly entered in the login form.
 
 ## Test data
 

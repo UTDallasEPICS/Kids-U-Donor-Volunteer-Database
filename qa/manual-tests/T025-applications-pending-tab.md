@@ -16,3 +16,4 @@
 | --- | --- | --- |
 | 1 | **Volunteers** → **View Applications** | `/admin/volunteer/application`. |
 | 2 | **Pending** tab active. | Lists pending apps with name, email, action controls. |
+ils. |

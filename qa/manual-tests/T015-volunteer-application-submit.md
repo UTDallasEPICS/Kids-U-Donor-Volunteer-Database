@@ -10,6 +10,7 @@
 
 - Volunteer with no existing application (`/api/volunteer/application/check` → `NONE`), or use fresh QA volunteer.
 
+
 ## Test data
 
 - Dedicated volunteer without application
