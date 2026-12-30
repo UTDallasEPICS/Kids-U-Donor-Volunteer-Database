@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Test ID | T29 |
+| Test ID | T43 |
 | Feature ID | F13 |
 | Name | Admin volunteer hours log |
 
@@ -15,4 +15,4 @@
 | Step | Action | Expected result |
 | --- | --- | --- |
 | 1 | **Volunteers** → **Volunteer Logs** | `/admin/volunteer/logs`. |
-| 2 | Review summary and table. | Total hours / sessions; rows with volunteer name, event, hours. |
+| 2 | **edit** a log entry through actions | log entry edited and saved changes. |

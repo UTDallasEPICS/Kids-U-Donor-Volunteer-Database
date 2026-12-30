@@ -19,4 +19,4 @@
 | Step | Action | Expected result |
 | --- | --- | --- |
 | 1 | **Events** → **Add Orientation** | `/admin/orientations/add_orientation`. |
-| 2 | Fill name, schedule, capacity, location. Submit. | Success; orientation appears under **View Orientations**. |
+| 2 | **Edit** orientation form: fill in all fields, click **save**. | Orientation is created successfully; logs are updated. |

@@ -8,8 +8,8 @@
 
 ## Preconditions
 
-- Admin/super admin sent orientation invite for this volunteer (dashboard orientation workflow).
-- Invitation has open slots, not expired.
+- Admin/super is logged in.
+- Have at least volunteer in volunteer list table.
 
 ## Test data
 
@@ -22,3 +22,4 @@
 | 1 | Log in → `/volunteers`. | Upcoming Events includes orientation; banner to choose slot if not confirmed. |
 | 2 | Open slot picker modal. Select slot. Confirm. | Success text; orientation shows **confirmed** or selected time. |
 | 3 | API sanity (optional): `/api/volunteer/orientation/options` shows `CONFIRMED`. | Matches UI. |
+| 4 | Upcoming Events shows orientation with confirmed time. | Matches UI. |
