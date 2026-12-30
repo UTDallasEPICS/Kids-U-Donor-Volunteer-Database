@@ -1,0 +1,3 @@
+Supporter Id,Total Contributed,Last Payment Received,Notes,Tags,Anonymous?,First Name,Last Name,Email,Phone,Organization
+QA-T113-DUPLICATE,12.00,2026-12-03,First fictional row,manual-test,FALSE,Casey,First,qa-t113-first@example.invalid,5550100113,
+QA-T113-DUPLICATE,24.00,2026-12-04,Duplicate fictional row,manual-test,FALSE,Casey,Duplicate,qa-t113-duplicate@example.invalid,5550100114,

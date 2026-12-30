@@ -1,0 +1,3 @@
+Supporter Id,Total Contributed,Last Payment Received,Notes,Tags,Anonymous?,First Name,Last Name,Email,Phone,Organization
+QA-T112-PERSON,37.41,2026-12-01,"QA fictional individual, ""quoted"" note",manual-test,FALSE,Avery,Sample,qa-t112-person@example.invalid,5550100112,
+QA-T112-ORG,52.18,2026-12-02,QA fictional organization,manual-test,FALSE,,,,,"QA T112 ""Community"",Group"
