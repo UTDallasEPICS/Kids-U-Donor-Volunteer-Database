@@ -4,16 +4,22 @@
 | --- | --- |
 | Test ID | T19 |
 | Feature ID | F9 |
-| Name | Add donation page — anonymous path |
+| Name | Donation form and donor modes smoke test |
 
 ## Preconditions
 
-- Admin logged in.
+- Stage is deployed; signed-in ADMIN or SUPER_ADMIN.
+- Required role: `ADMIN` or `SUPER_ADMIN`.
+- Do not submit the form; no data changes are required.
 
 ## Steps
 
 | Step | Action | Expected result |
 | --- | --- | --- |
-| 1 | **Donations** → **Add a Donation** | `/admin/donations/add` loads. |
-| 2 | Select anonymous/general donation mode if offered. Fill minimum required fields (amount, date, type). | Form validates; required errors when empty. |
-| 3 | Submit valid donation. | Success or redirect to list; new row appears on **Donations List** or detail reachable. |
+| 1 | **Donations** → **Add a Donation**. | `/admin/donations/add` loads with donor mode options. |
+| 2 | Select Anonymous, New, and Existing modes in turn. | Anonymous shows no donor fields; New shows donor details; Existing shows Donor Email. |
+| 3 | Select **Cancel**. | Returns to `/admin/donations`; no record is created. |
+
+## Known limitations
+
+- Smoke/navigation only. T105–T109 cover donation creation and CRUD. Campaign and Fund are free-text fields, not managed lists.
